@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>GAMLL</title>
+  <style>
+    h1, .titulo-seccion, .cuadro h3 {
+      color: #00cfff; 
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #000;
+      color: #fff;
+    }
+
+    nav {
+      background-color: #111;
+      padding: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      font-size: 18px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #0af;
+    }
+
+    .seccion {
+      padding: 40px 15%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .inicio {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .inicio-texto {
+      width: 60%;
+    }
+
+    .inicio-img {
+      width: 40%;
+      height: 300px; 
+    }
+
+    .contacto-contenido {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .contacto-texto {
+      width: 60%;
+    }
+
+    .contacto-3d {
+      width: 40%;
+      height: 300px;
+    }
+
+    .cuadros {
+      display: flex;
+      gap: 20px;
+    }
+
+    .cuadro {
+      flex: 1;
+      background-color: #222;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .galeria {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .galeria img {
+      width: 30%;
+      border-radius: 8px;
+    }
+
+    .galeria1 img {
+      width: 100%;
+      border-radius: 20px;
+    }
+
+    .titulo-seccion {
+      font-size: 24px;
+      font-weight: bold;
+      border-bottom: 2px solid rgb(17, 0, 255);
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+    }
+
+    a[href="#infraestructura"] {
+      color: rgb(2, 6, 255);
+    }
+
+    p {
+      font-size: 9px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a>GAMLL</a>
+    <a href="#inicio">Inicio</a>
+    <a href="#directrices">Directrices</a>
+    <a href="#contacto">Contacto</a>
+    <a href="indexx.html">Infraestructura</a>
+    <a href="#galeria">Galería</a>
+    <a href="#ubicacion">Ubicación</a>
+  </nav>
+
+  
+  <div class="seccion" id="inicio">
+    <div class="inicio">
+      <div class="inicio-texto">
+        <h2>Gobierno Autónomo Municipal de Llallagua (GAMLL)</h2>
+        <p>
+          El Gobierno Autónomo Municipal de Llallagua (GAMLL) es la entidad pública encargada de planificar, organizar y ejecutar políticas y proyectos en beneficio de la población del municipio.
+          Sus principales funciones incluyen la gestión de servicios básicos (como agua potable, alcantarillado y limpieza urbana),
+          el mejoramiento de infraestructura (calles, plazas, unidades educativas y centros de salud),
+          y la promoción del desarrollo social, económico y cultural.
+        </p>
+      </div>
+      <div class="inicio-img" id="contenedor-3d">
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+
+  <script>
+    let scene, camera, renderer, model;
+
+    function init() {
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+      camera.position.z = 5;
+
+      const contenedor = document.getElementById("contenedor-3d");
+      renderer = new THREE.WebGLRenderer({ alpha: true });
+      renderer.setSize(contenedor.clientWidth, contenedor.clientHeight);
+      contenedor.appendChild(renderer.domElement);
+
+      const light = new THREE.DirectionalLight(0xffffff, 2);
+      light.position.set(1, 5, 5).normalize();
+      scene.add(light);
+
+      const loader = new THREE.GLTFLoader();
+      loader.load("Escudo.glb", function (gltf) {
+        model = gltf.scene;
+        model.scale.set(5.5, 5, 5); 
+        scene.add(model);
+      });
+
+      animate();
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (model) {
+        model.rotation.y += 0.01; 
+      }
+      renderer.render(scene, camera);
+    }
+
+    init();
+  </script>
+
+  
+  <div class="seccion" id="directrices">
+    <div class="titulo-seccion">Directrices</div>
+    <div class="cuadros">
+      <div class="cuadro">
+        <h3>Misión</h3>
+        <p>El Gobierno Autónomo del Municipio de Llallagua, es la entidad de derecho Público con personería jurídica reconocida 
+           y patrimonio propio, que representa al conjunto de vecinos asentados en una jurisdicción territorial determinada...</p>
+      </div>
+      <div class="cuadro">
+        <h3>Visión</h3>
+        <p>Se está transformando y consolidado en una ciudad intermedia, de oportunidades con infraestructura urbana y rural de vanguardia...</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="seccion" id="contacto">
+    <div class="titulo-seccion">Contacto</div>
+    <div class="contacto-contenido">
+      <div class="contacto-texto">
+        <p><strong>Dirección:</strong> Av. 10 de noviembre S/N</p>
+        <p><strong>Teléfono:</strong> 76145082</p>
+        <p><strong>Correo Electrónico:</strong> gamllallagua2025@gmail.com</p>
+        <p><strong>Horario de Atención:</strong> De lunes a viernes 8:00am a 6:00pm</p>
+      </div>
+      <div class="contacto-3d" id="contenedor-tel"></div>
+    </div>
+  </div>
+
+  <script>
+    let sceneTel, cameraTel, rendererTel, modelTel;
+
+    function initTel() {
+      sceneTel = new THREE.Scene();
+      cameraTel = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+      cameraTel.position.z = 5;
+
+      const contenedorTel = document.getElementById("contenedor-tel");
+      rendererTel = new THREE.WebGLRenderer({ alpha: true });
+      rendererTel.setSize(contenedorTel.clientWidth, contenedorTel.clientHeight);
+      contenedorTel.appendChild(rendererTel.domElement);
+
+      const lightTel = new THREE.DirectionalLight(0xffffff, 2);
+      lightTel.position.set(1, 6, 5).normalize();
+      sceneTel.add(lightTel);
+
+      const loaderTel = new THREE.GLTFLoader();
+      loaderTel.load("Tel.glb", function (gltf) {
+        modelTel = gltf.scene;
+        modelTel.scale.set(5, 5, 5); 
+        sceneTel.add(modelTel);
+      });
+
+      animateTel();
+    }
+
+    function animateTel() {
+      requestAnimationFrame(animateTel);
+      if (modelTel) {
+        modelTel.rotation.y += 0.01; 
+      }
+      rendererTel.render(sceneTel, cameraTel);
+    }
+
+    initTel();
+  </script>
+
+  <div class="seccion" id="galeria">
+    <div class="titulo-seccion">Galería</div>
+    <div class="galeria">
+      <img src="Alcaldia_1.jpg" alt="Imagen 1">
+      <img src="Alcaldia_2.jpg" alt="Imagen 2">
+      <img src="Alcaldia_3.jpg" alt="Imagen 3">
+    </div>
+    <div class="galeria">
+      <img src="Alcaldia_5.jpg" alt="Imagen 4">
+      <img src="Alcaldia_4.jpg" alt="Imagen 5">
+      <img src="Alcaldia_6.jpg" alt="Imagen 6">
+    </div>
+    <div class="galeria">
+      <img src="Alcaldia_7.jpg" alt="Imagen 7">
+      <img src="Alcaldia_8.jpg" alt="Imagen 8">
+      <img src="Alcaldia_9.jpg" alt="Imagen 9">
+    </div>
+  </div>
+
+  <div class="seccion" id="ubicacion">
+    <div class="titulo-seccion">Ubicación</div>
+    <p><strong>Dirección:</strong> Av. 10 de noviembre S/N entre Campero y Linares</p>
+    <div class="galeria1">
+      <img src="Ubicacion_1.png" alt="Imagen Ubicación">
+    </div>
+  </div>
+
+</body>
+</html>
